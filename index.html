@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group Portfolio | IT · Networking · Cloud · Web</title>
+  <meta name="description" content="Group portfolio of IT students specializing in Networking, Cloud, Web, IoT, and Documentation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f8f6;
+      --card: #ffffff;
+      --ink: #0d0d0d;
+      --muted: #6b7280;
+      --line: rgba(0,0,0,0.09);
+      --soft: rgba(0,0,0,0.04);
+      --shadow: 0 20px 60px rgba(0,0,0,0.07);
+      --shadow-sm: 0 4px 20px rgba(0,0,0,0.06);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --accent-jenard: #1a3a5c;
+      --accent-marc: #2d5a3d;
+      --accent-michaela: #5a2d4a;
+      --accent-danna: #5a4a2d;
+      --accent-jenard-light: #e8f0f8;
+      --accent-marc-light: #e8f5ec;
+      --accent-michaela-light: #f5e8f2;
+      --accent-danna-light: #f5f0e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,h2,h3,h4,h5,h6 { font-family: 'DM Serif Display', Georgia, serif; letter-spacing: -0.01em; }
+
+    /* NAV */
+    .navbar {
+      backdrop-filter: blur(16px);
+      background: rgba(248,248,246,0.88) !important;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-link { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; }
+    .nav-link.active { color: var(--ink) !important; }
+    .navbar-brand { font-family: 'DM Serif Display', serif; font-size: 1.2rem; }
+
+    /* SECTIONS */
+    .section-pad { padding: 100px 0; }
+    .hero {
+      padding-top: 130px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    /* CARDS */
+    .card-base {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* TYPOGRAPHY */
+    .eyebrow {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .display-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 3vw, 3.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .lead-copy {
+      font-size: 1.05rem;
+      color: #444;
+      max-width: 58ch;
+      line-height: 1.7;
+    }
+
+    /* PILLS & TAGS */
+    .soft-pill, .tag, .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+    }
+
+    .soft-pill {
+      padding: 0.55rem 0.9rem;
+      color: #222;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .soft-pill:hover { background: #f0f0ee; color: #111; transform: translateY(-1px); }
+
+    .tag {
+      padding: 0.38rem 0.7rem;
+      margin: 0 0.35rem 0.35rem 0;
+      font-size: 0.85rem;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .skill-tag {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.8rem;
+      background: #f3f3f1;
+      border: 1px solid var(--line);
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ink), rgba(13,13,13,0.12));
+    }
+
+    /* AVATARS */
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+    }
+
+    .member-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    /* SKILL BARS */
+    .skill-box { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+    .skill-meter {
+      height: 10px;
+      border-radius: 999px;
+      background: #ebebeb;
+      overflow: hidden;
+    }
+    .skill-meter > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* INFO BOXES */
+    .info-box { border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+
+    /* MINI STATS */
+    .mini-stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem;
+      background: #fff;
+    }
+    .mini-stat .num { font-family: 'DM Serif Display', serif; font-size: 1.5rem; line-height: 1.1; }
+    .mini-stat .lbl { color: var(--muted); font-size: 0.82rem; font-family: 'DM Sans', sans-serif; margin-top: 2px; }
+
+    /* LAYOUT GRIDS */
+    .layout-grid { display: grid; gap: 1rem; }
+    .layout-grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .layout-grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .layout-grid.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+    /* THUMBNAIL PLACEHOLDERS */
+    .thumb-placeholder {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #e8e8e6, #d8d8d6);
+      overflow: hidden;
+      position: relative;
+    }
+    .project-thumb { aspect-ratio: 16/10; }
+    .cert-thumb { aspect-ratio: 16/10; cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; }
+    .cert-thumb:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,0,0,0.1); }
+
+    /* TEMPLATE IMAGES */
+    .template-image {
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #e4e4e2, #d0d0ce);
+      border: 1px solid var(--line);
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+    .template-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), transparent 50%);
+    }
+
+    /* HERO CARD */
+    .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* FEATURE CARDS */
+    .feature-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: 0 24px 56px rgba(0,0,0,0.1); }
+
+    /* MEMBER SHELL */
+    .member-shell { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* CONTACT CARD */
+    .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* SWITCHER STICKY */
+    .switcher-sticky {
+      position: sticky;
+      top: 74px;
+      z-index: 10;
+      background: rgba(248,248,246,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* MEMBER TABS */
+    .member-tab {
+      border-radius: 999px !important;
+      border: 1px solid var(--line) !important;
+      font-weight: 700 !important;
+      padding: 0.6rem 1rem !important;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.88rem !important;
+      color: #444 !important;
+      transition: all 0.15s !important;
+    }
+    .member-tab.active { background: #0d0d0d !important; color: #fff !important; border-color: #0d0d0d !important; }
+    .member-tab:hover:not(.active) { background: #f0f0ee !important; }
+
+    /* REVEAL ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* BTNS */
+    .btn { border-radius: 999px; padding: 0.7rem 1.3rem; font-weight: 700; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: all 0.2s; }
+    .btn-dark { background: #0d0d0d; border-color: #0d0d0d; box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+    .btn-dark:hover { background: #222; border-color: #222; transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+    .btn-outline-dark { border-color: rgba(0,0,0,0.2); }
+    .btn-outline-dark:hover { background: #0d0d0d; color: #fff; }
+
+    /* FORM */
+    .form-control, .form-select {
+      border-radius: var(--radius-sm);
+      border-color: rgba(0,0,0,0.12);
+      padding: 0.8rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      background: #fefefe;
+    }
+    .form-control:focus, .form-select:focus { border-color: rgba(0,0,0,0.3); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+
+    /* MEMBER-SPECIFIC ACCENTS */
+    .accent-jenard { background: var(--accent-jenard-light) !important; border-color: rgba(26,58,92,0.15) !important; }
+    .accent-marc { background: var(--accent-marc-light) !important; border-color: rgba(45,90,61,0.15) !important; }
+    .accent-michaela { background: var(--accent-michaela-light) !important; border-color: rgba(90,45,74,0.15) !important; }
+    .accent-danna { background: var(--accent-danna-light) !important; border-color: rgba(90,74,45,0.15) !important; }
+
+    .bar-jenard { background: linear-gradient(90deg, var(--accent-jenard), #2d6ba0) !important; }
+    .bar-marc { background: linear-gradient(90deg, var(--accent-marc), #4a9e60) !important; }
+    .bar-michaela { background: linear-gradient(90deg, var(--accent-michaela), #8a4d7a) !important; }
+    .bar-danna { background: linear-gradient(90deg, var(--accent-danna), #8a7a4d) !important; }
+
+    .dot-jenard { background: var(--accent-jenard); }
+    .dot-marc { background: var(--accent-marc); }
+    .dot-michaela { background: var(--accent-michaela); }
+    .dot-danna { background: var(--accent-danna); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+    .timeline-item { position: relative; padding-bottom: 1.4rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    /* MEMBER HERO VARIANTS */
+    .member-hero-jenard {
+      background: linear-gradient(135deg, #0d1f33 0%, #1a3a5c 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .member-hero-jenard .eyebrow { color: rgba(255,255,255,0.6); }
+    .member-hero-jenard .section-muted { color: rgba(255,255,255,0.7); }
+    .member-hero-jenard .tag { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
+    .member-hero-jenard .mini-stat { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff; }
+    .member-hero-jenard .mini-stat .lbl { color: rgba(255,255,255,0.6); }
+
+    .member-hero-marc {
+      background: linear-gradient(135deg, #1a3326 0%, #2d5a3d 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .member-hero-marc .eyebrow { color: rgba(255,255,255,0.6); }
+    .member-hero-marc .section-muted { color: rgba(255,255,255,0.7); }
+    .member-hero-marc .tag { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
+    .member-hero-marc .mini-stat { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff; }
+    .member-hero-marc .mini-stat .lbl { color: rgba(255,255,255,0.6); }
+
+    .member-hero-michaela {
+      background: linear-gradient(135deg, #2e1428 0%, #5a2d4a 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .member-hero-michaela .eyebrow { color: rgba(255,255,255,0.6); }
+    .member-hero-michaela .section-muted { color: rgba(255,255,255,0.7); }
+    .member-hero-michaela .tag { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
+    .member-hero-michaela .mini-stat { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff; }
+    .member-hero-michaela .mini-stat .lbl { color: rgba(255,255,255,0.6); }
+
+    .member-hero-danna {
+      background: linear-gradient(135deg, #2e2412 0%, #5a4a2d 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .member-hero-danna .eyebrow { color: rgba(255,255,255,0.6); }
+    .member-hero-danna .section-muted { color: rgba(255,255,255,0.7); }
+    .member-hero-danna .tag { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; }
+    .member-hero-danna .mini-stat { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff; }
+    .member-hero-danna .mini-stat .lbl { color: rgba(255,255,255,0.6); }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--line); color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+    /* SECTION MUTED */
+    .section-muted { color: var(--muted); }
+
+    /* CONTACT ICON */
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991.98px) {
+      .layout-grid.cols-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .layout-grid.cols-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 767.98px) {
+      .hero { padding-top: 110px; min-height: auto; }
+      .section-pad { padding: 72px 0; }
+      .avatar { width: 120px; height: 120px; }
+      .switcher-sticky { top: 68px; }
+      .layout-grid.cols-2,
+      .layout-grid.cols-3,
+      .layout-grid.cols-4 { grid-template-columns: 1fr; }
+      .member-hero-jenard, .member-hero-marc,
+      .member-hero-michaela, .member-hero-danna { padding: 1.5rem; }
+    }
+
+    @media print {
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { 
+        display: block !important; 
+        visibility: visible !important; 
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+      }
+      #printArea * { visibility: visible !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-dark text-white" style="width:36px;height:36px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:800;">GP</span>
+        Group Portfolio
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#members">Members</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#member-panel">Profiles</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ─── HERO ─── -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 reveal">
+            <div class="eyebrow mb-3">Group 3 · BSIT · Systems Plus Computer College · Batch 2022</div>
+            <h1 class="display-title mb-4">
+              One team.<br>
+              <em>Four specializations.</em>
+            </h1>
+            <p class="lead-copy mb-5">
+              We are a group of IT students focused on Networking, Web Development,
+              IoT Systems, and Documentation. This portfolio shows what each of us
+              has learned, built, and earned.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <a href="#members" class="btn btn-dark"><i class="bi bi-people me-1"></i> Meet the Team</a>
+              <a href="#member-panel" class="btn btn-outline-dark">Open Member Profiles</a>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="soft-pill"><i class="bi bi-wifi"></i> Networking</span>
+              <span class="soft-pill"><i class="bi bi-cloud"></i> Cloud</span>
+              <span class="soft-pill"><i class="bi bi-code-slash"></i> Web Dev</span>
+              <span class="soft-pill"><i class="bi bi-cpu"></i> IoT</span>
+              <span class="soft-pill"><i class="bi bi-file-earmark-text"></i> Docs</span>
+            </div>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="hero-card p-4 p-md-5 text-center">
+              <div class="mb-4 d-flex justify-content-center">
+                <img src="images/school-logo.png" alt="Systems Plus Computer College" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 40px rgba(0,0,0,0.18);">
+              </div>
+              <h2 class="h4 mb-2">Group 3 Portfolio</h2>
+              <p class="section-muted mb-4" style="font-size:.92rem;">Systems Plus Computer College · Batch 2022</p>
+              <div class="row g-2 text-start">
+                <div class="col-6"><div class="mini-stat"><div class="num">4</div><div class="lbl">Members</div></div></div>
+                <div class="col-6"><div class="mini-stat"><div class="num">9</div><div class="lbl">Certificates</div></div></div>
+                <div class="col-6"><div class="mini-stat"><div class="num">Group 3</div><div class="lbl">Section</div></div></div>
+                <div class="col-6"><div class="mini-stat"><div class="num">BSIT</div><div class="lbl">Program</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MEMBERS OVERVIEW ─── -->
+    <section id="members" class="section-pad" style="background:#f2f2f0;">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="section-badge justify-content-center mb-3"><i class="bi bi-people"></i> The Team</div>
+          <h2 class="section-title mb-2">Meet the members</h2>
+          <p class="section-muted mb-0">Four students, four specializations. Click any card to open their full profile.</p>
+        </div>
+        <div class="row g-4" id="memberCards"></div>
+      </div>
+    </section>
+
+    <!-- ─── MEMBER PROFILES ─── -->
+    <section id="member-panel" class="section-pad">
+      <div class="switcher-sticky py-3 mb-5">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <div class="section-badge mb-1"><i class="bi bi-person-lines-fill"></i> Member Profiles</div>
+            <p class="mb-0 fw-semibold" style="font-size:.95rem;">Switch between members · Export a CV · View certificates</p>
+          </div>
+          <button id="backToGroupBtn" class="btn btn-outline-dark btn-sm"><i class="bi bi-arrow-left me-1"></i> Back to Group</button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="member-shell p-3 p-md-4 reveal">
+          <ul class="nav nav-pills gap-2 flex-wrap mb-4" id="memberTabs"></ul>
+          <div id="memberContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ─── -->
+    <section id="projects" class="section-pad" style="background:#f2f2f0;">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end gap-3 mb-5 reveal">
+          <div>
+            <div class="section-badge mb-3"><i class="bi bi-folder2-open"></i> Group Work</div>
+            <h2 class="section-title mb-2">Featured projects</h2>
+            <p class="section-muted mb-0">Shared and individual projects built during our IT program.</p>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-sm btn-dark filter-btn active" data-filter="all">All</button>
+            <button class="btn btn-sm btn-outline-dark filter-btn" data-filter="networking">Networking</button>
+            <button class="btn btn-sm btn-outline-dark filter-btn" data-filter="iot">IoT</button>
+            <button class="btn btn-sm btn-outline-dark filter-btn" data-filter="web">Web</button>
+            <button class="btn btn-sm btn-outline-dark filter-btn" data-filter="design">Design</button>
+          </div>
+        </div>
+        <div class="row g-4" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5 reveal">
+            <div class="section-badge mb-3"><i class="bi bi-chat-dots"></i> Get in Touch</div>
+            <h2 class="section-title mb-3">Connect with the team</h2>
+            <p class="section-muted mb-5">Have a question, a collaboration idea, or just want to say hi? Reach out through any of the channels below.</p>
+            <div class="d-flex flex-column gap-3">
+              <a class="soft-pill justify-content-between" href="mailto:groupportfolio@example.com" style="border-radius:14px;padding:.9rem 1.1rem;">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="contact-icon"><i class="bi bi-envelope"></i></span>
+                  <span>
+                    <div style="font-size:.78rem;color:var(--muted);">Email</div>
+                    <div style="font-size:.9rem;">groupportfolio@example.com</div>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <a class="soft-pill justify-content-between" href="#" style="border-radius:14px;padding:.9rem 1.1rem;">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="contact-icon"><i class="bi bi-facebook"></i></span>
+                  <span>
+                    <div style="font-size:.78rem;color:var(--muted);">Facebook</div>
+                    <div style="font-size:.9rem;">Group Facebook Page</div>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <a class="soft-pill justify-content-between" href="#" style="border-radius:14px;padding:.9rem 1.1rem;">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="contact-icon"><i class="bi bi-github"></i></span>
+                  <span>
+                    <div style="font-size:.78rem;color:var(--muted);">GitHub</div>
+                    <div style="font-size:.9rem;">Group Repository</div>
+                  </span>
+                </span>
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <div class="contact-card p-4 p-md-5">
+              <h3 class="h5 fw-bold mb-4">Send a message</h3>
+              <form id="contactForm" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" style="font-size:.85rem;">Name</label>
+                  <input type="text" class="form-control" placeholder="Your name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold" style="font-size:.85rem;">Email</label>
+                  <input type="email" class="form-control" placeholder="you@example.com" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="font-size:.85rem;">Subject</label>
+                  <input type="text" class="form-control" placeholder="How can we help?" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="font-size:.85rem;">Message</label>
+                  <textarea class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <button type="submit" class="btn btn-dark"><i class="bi bi-send me-1"></i> Send Message</button>
+                  <small class="section-muted">We'll get back to you soon.</small>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          <div style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:#111;margin-bottom:4px;">Group Portfolio</div>
+          <div style="font-size:.84rem;">© <span id="year"></span> · Group 3 · BSIT Batch 2022 · Systems Plus Computer College</div>
+        </div>
+        <div class="d-flex gap-3">
+          <a href="#home" class="text-reset text-decoration-none" style="font-size:.88rem;">↑ Top</a>
+          <a href="#members" class="text-reset text-decoration-none" style="font-size:.88rem;">Members</a>
+          <a href="#projects" class="text-reset text-decoration-none" style="font-size:.88rem;">Projects</a>
+          <a href="#contact" class="text-reset text-decoration-none" style="font-size:.88rem;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0" style="box-shadow:0 40px 100px rgba(0,0,0,0.15);">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="modalTitle" style="font-family:'DM Serif Display',serif;"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <div class="thumb-placeholder project-thumb mb-4"></div>
+          <p id="modalDescription" class="section-muted mb-3"></p>
+          <div id="modalTags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT MODAL -->
+  <div class="modal fade" id="certModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0" style="box-shadow:0 40px 100px rgba(0,0,0,0.15);">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="certModalTitle" style="font-family:'DM Serif Display',serif;"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body pt-3">
+          <div id="certModalThumb" class="thumb-placeholder mb-4" style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <i class="bi bi-patch-check" style="font-size:3rem;color:#ccc;"></i>
+          </div>
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+            <div>
+              <div id="certModalMeta" class="section-muted mb-3"></div>
+              <a id="certModalProof" href="#" target="_blank" rel="noopener" class="btn btn-outline-dark"><i class="bi bi-link-45deg me-1"></i> View proof</a>
+            </div>
+            <a id="certModalDownload" href="#" download class="btn btn-dark"><i class="bi bi-download me-1"></i> Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea" style="display:none;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+    // ═══════════════════════════════════════════
+    //  DATA
+    // ═══════════════════════════════════════════
+    const groupMembers = [
+      {
+        id: 'jenard-reyes',
+        layout: 'jenard',
+        accentClass: 'jenard',
+        name: 'Jenard Reyes',
+        role: 'Networking · Cloud Engineer (soon) · Cybersecurity (side)',
+        tagline: 'Networking today, Cloud Engineer tomorrow, and Cybersecurity on the horizon.',
+        specialty: 'Networking engineering, full-stack web development, with a path toward cloud engineering and cybersecurity',
+        intro: 'IT student at Systems Plus Computer College currently focused on networking and full-stack web development. Built CRUD web applications using PHP and SQL, deployed a web game over LAN using ESP32, and completed Cisco-certified courses in Networking Basics and Operating Systems Basics. Aiming to become a Cloud Engineer next, with plans to study Cybersecurity on the side.',
+        summary: 'Currently deepening my networking skills, with a clear path toward cloud engineering — and eventually cybersecurity as a parallel study.',
+        photo: 'images/jenard-photo.jpg',
+        email: 'jenardreyes2004@gmail.com',
+        phone: '+63 9811091588',
+        location: 'Quezon City, Manila, Philippines',
+        school: 'Systems Plus Computer College',
+        year: 'BSIT · Batch 2022',
+        socials: { facebook: '#', github: 'https://github.com/jenardreyes2004-cloud', linkedin: '#' },
+        experience: [
+          {
+            company: 'C1MP',
+            position: 'Intern',
+            duration: '2022 · 80 Hours',
+            tasks: ['Ledger recording and management', 'Sorting and filing ledger letters', 'General office helper duties']
+          }
+        ],
+        skills: [
+          { title: 'Networking', level: 59, bar: 'bar-jenard', details: ['IP addressing & subnetting', 'Device configuration (Cisco)', 'Network troubleshooting'] },
+          { title: 'Cloud Fundamentals', level: 42, bar: 'bar-jenard', details: ['Cloud concepts & architecture', 'Intro to cloud computing', 'Storage and compute basics'] },
+          { title: 'Front-End Development', level: 65, bar: 'bar-jenard', details: ['HTML & CSS responsive layout', 'Bootstrap components', 'JavaScript DOM basics'] },
+          { title: 'PHP (Back-End)', level: 62, bar: 'bar-jenard', details: ['Server-side scripting', 'CRUD operations', 'Form handling & routing'] },
+          { title: 'SQL / MySQL', level: 60, bar: 'bar-jenard', details: ['Database design & queries', 'CRUD with MySQL', 'Connecting DB to PHP'] },
+          { title: 'C++ Programming', level: 52, bar: 'bar-jenard', details: ['Variables, loops, functions', 'Basic OOP concepts', 'Console-based problem solving'] }
+        ],
+        education: [
+          { year: '2022 – Present', title: 'Bachelor of Science in IT', org: 'Systems Plus Computer College', desc: 'Specializing in networking, cloud fundamentals, and web development.' },
+          { year: 'Graduated with High Honor', title: 'Senior High School', org: 'ABM Strand', desc: 'Accountancy, Business & Management — graduated with High Honor.' }
+        ],
+        certificates: [
+          { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'Mar 10, 2026', proof: 'https://www.credly.com/badges/0cd8a0f1-c965-4bb3-ab5c-509ec2895e08/public_url', image: 'images/cert-networking-basics.png' },
+          { title: 'Operating Systems Basics', issuer: 'Cisco Networking Academy', date: 'Jan 22, 2026', proof: 'https://www.credly.com/badges/a62689c7-174a-476f-9e55-6a68d46ab763/public_url', image: 'images/cert-os-basics.png' },
+          { title: 'Getting Started with Cisco Packet Tracer', issuer: 'Cisco Networking Academy', date: 'Apr 27, 2026', proof: 'https://www.netacad.com/certificates/?issuanceId=75e79c71-9db2-43f0-9a2e-2303d02e1103', image: 'images/cert-jenard-packet-tracer.jpg' },
+          { title: 'Network Addressing and Basic Troubleshooting', issuer: 'Cisco Networking Academy', date: 'Apr 28, 2026', proof: '#', image: 'images/cert-jenard-network-addressing.jpg' }
+        ],
+        summaryCards: [
+          { label: 'Current Focus', value: 'Networking' },
+          { label: 'Next Goal', value: 'Cloud Eng.' },
+          { label: 'Side Path', value: 'Cyber Sec.' }
+        ]
+      },
+      {
+        id: 'marc-aldrin',
+        layout: 'marc',
+        accentClass: 'marc',
+        name: 'Marc Aldrin Molina',
+        role: 'Web & Frontend Focus',
+        tagline: 'Clean interfaces, responsive layouts, great user experience.',
+        specialty: 'Responsive UI design, Bootstrap layouts, and interactive front-end development',
+        intro: 'IT student at Systems Plus Computer College with a focus on front-end web development, databases, and programming. Driven to challenge himself and apply practical skills in real-world projects.',
+        summary: 'Helps the team create the visual structure and flow of web projects, from HTML/CSS foundations to full Bootstrap-powered layouts.',
+        photo: 'images/marc-photo.jpg',
+        email: 'dudsxd34@gmail.com',
+        phone: '+63 9120852299',
+        location: 'Quezon City, Manila, Philippines',
+        school: 'Systems Plus Computer College',
+        year: 'BSIT · 2023 – Present',
+        socials: { facebook: '#', github: '#', linkedin: '#' },
+        experience: [],
+        skills: [
+          { title: 'Networking', level: 55, bar: 'bar-marc', details: ['Cisco Networking Academy certified', 'Network concepts & protocols', 'IP addressing fundamentals'] },
+          { title: 'Database', level: 52, bar: 'bar-marc', details: ['Database design basics', 'SQL queries', 'Data management concepts'] },
+          { title: 'C++ Programming', level: 52, bar: 'bar-marc', details: ['Variables, loops, functions', 'Basic OOP concepts', 'Console-based problem solving'] },
+          { title: 'JavaScript', level: 42, bar: 'bar-marc', details: ['DOM manipulation', 'Event handling', 'Basic interactive features'] },
+          { title: 'HTML & CSS', level: 72, bar: 'bar-marc', details: ['Semantic HTML5 structure', 'Responsive layouts', 'Flexbox & CSS basics'] },
+          { title: 'Bootstrap', level: 68, bar: 'bar-marc', details: ['Grid system & components', 'Modals, cards, navbars', 'Rapid layout prototyping'] }
+        ],
+        education: [
+          { year: 'Aug 2023 – Present', title: 'Bachelor of Science in IT', org: 'Systems Plus Computer College', desc: 'Cubao, Quezon City. Focus on web development and programming.' },
+          { year: 'Jun 2019 – Jun 2022', title: 'Senior High School · General Academic Strand', org: 'Ramon Magsaysay Cubao High School', desc: 'Ermin Garcia St, Brgy. Pinagkaisahan, Cubao, Quezon City.' },
+          { year: 'Jun 2015 – Mar 2019', title: 'Junior High School', org: 'Quezon City High School', desc: 'Ybardolaza St, Brgy. Sacred Heart, Diliman, Quezon City.' },
+          { year: 'Jun 2008 – Mar 2015', title: 'Elementary School', org: 'Cubao Elementary School', desc: '1102 Aurora Blvd, Project 3, Quezon City.' }
+        ],
+        certificates: [
+          { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'Mar 09, 2026', proof: 'https://www.credly.com/badges/5e925b9b-6afb-4927-9c0d-ac6bdcd75486/public_url', image: 'images/cert-marc-networking-basics.jpg' }
+        ],
+        summaryCards: [
+          { label: 'Focus', value: 'Frontend' },
+          { label: 'Strength', value: 'Layout' },
+          { label: 'Style', value: 'Clean & Clear' }
+        ]
+      },
+      {
+        id: 'michaela-zapanta',
+        layout: 'michaela',
+        accentClass: 'michaela',
+        name: 'Michaela E. Zapanta',
+        role: 'UI/UX & Web Design · IoT Systems',
+        tagline: 'Bringing ideas to life through thoughtful design and creative problem-solving.',
+        specialty: 'UI/UX design, web design, IT support, hardware & software troubleshooting, and networking',
+        intro: 'IT student at Systems Plus Computer College with a natural talent for design and a passion for creating visually appealing, user-friendly interfaces. Known for adaptability, strong communication, and a proactive mindset. Also experienced in basic IT support and hardware/software troubleshooting.',
+        summary: 'Dedicated and proactive — committed to contributing to team success through creativity, hard work, and continuous growth in both design and technical skills.',
+        photo: 'images/michaela-photo.jpg',
+        email: 'michaelazapanta18@gmail.com',
+        phone: '+63 9202099197',
+        location: '95 Ermin Garcia St. Cubao, Quezon City',
+        school: 'Systems Plus Computer College',
+        year: 'BSIT · 2023 – 2025',
+        socials: { facebook: '#', github: '#', linkedin: '#' },
+        experience: [],
+        skills: [
+          { title: 'UI/UX Design', level: 65, bar: 'bar-michaela', details: ['User-centered design thinking', 'Visual hierarchy & layout', 'Wireframing & prototyping concepts'] },
+          { title: 'Web Design', level: 62, bar: 'bar-michaela', details: ['Design for web interfaces', 'Color theory & typography', 'Responsive visual design'] },
+          { title: 'Arts & Creative Design', level: 68, bar: 'bar-michaela', details: ['Graphic composition', 'Digital illustration basics', 'Visual storytelling'] },
+          { title: 'IT Support', level: 60, bar: 'bar-michaela', details: ['Hardware troubleshooting', 'Software installation & support', 'Basic system maintenance'] },
+          { title: 'Basic Networking', level: 58, bar: 'bar-michaela', details: ['Cisco Networking Academy certified', 'Network concepts & protocols', 'IP addressing fundamentals'] },
+          { title: 'Communication & Teamwork', level: 65, bar: 'bar-michaela', details: ['Active listening', 'Interpersonal skills', 'Adaptability in team settings'] }
+        ],
+        education: [
+          { year: '2023 – 2025', title: 'Bachelor of Science in IT', org: 'Systems Plus Computer College', desc: '95 Ermin Garcia St. Cubao, Quezon City. Focus on networking, design, and systems.' },
+          { year: '2021 – 2023', title: 'Senior High School · ICT Strand', org: 'Arellano University', desc: 'ICT Senior Highschool strand.' },
+          { year: '2021 – 2023', title: 'Junior High School · Grade 7–10', org: 'Ramon Magsaysay Cubao High School', desc: 'Cubao, Quezon City.' }
+        ],
+        certificates: [
+          { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'Mar 11, 2026', proof: 'https://www.credly.com/badges/6b5c0433-fcf4-4dd1-be05-a2dce5415ec4', image: 'images/cert-michaela-networking-basics.jpg' }
+        ],
+        summaryCards: [
+          { label: 'Specialty', value: 'Design' },
+          { label: 'Strength', value: 'Creativity' },
+          { label: 'Style', value: 'Visual-first' }
+        ]
+      },
+      {
+        id: 'danna-bandola',
+        layout: 'danna',
+        accentClass: 'danna',
+        name: 'Danna Samman Bandola',
+        role: 'Documentation & Support · Customer Service',
+        tagline: 'Organized, detail-oriented, and people-first in everything she does.',
+        specialty: 'Technical documentation, MS Office, Google Apps, customer service, and event organization',
+        intro: 'IT student with a strong background in customer service, administrative work, and technical documentation. Experienced in real-world work environments from front desk operations to BPO customer service. Brings reliability, flexibility, and attention to detail to every task.',
+        summary: 'Keeps the team organized and ensures every document, presentation, and writeup is clear and professionally presented. Grounded in real work experience across multiple industries.',
+        photo: 'images/danna-photo.jpg',
+        email: 'bandoladanna@gmail.com',
+        phone: '+63 9662058327',
+        location: '2 K-7th Street Kamuning, Quezon City',
+        school: 'Golden West Colleges',
+        year: 'BSIT · Undergraduate',
+        socials: { facebook: '#', github: '#', linkedin: '#' },
+        experience: [
+          { company: 'Concentrix — Tera Tower, Bridgetowne', position: 'Customer Service Representative', duration: 'Jul 2024 – Dec 2025', tasks: ['Handled customer inquiries and concerns via phone/chat', 'Maintained professional and empathetic communication', 'Resolved issues efficiently in a fast-paced BPO environment'] },
+          { company: 'Real Estate Company — Camp 8, Baguio City', position: 'Real Estate Sales Agent', duration: 'Mar 2021 – Sep 2022', tasks: ['Assisted clients in property inquiries and sales transactions', 'Built and maintained client relationships', 'Handled documentation and sales coordination'] },
+          { company: 'TNHS Schools — Poblacion, Pangasinan', position: 'Front Desk Officer', duration: 'Nov 2017 – Jan 2018', tasks: ['Managed front desk operations and visitor coordination', 'Handled administrative tasks and filing', 'Assisted in organizing school events'] }
+        ],
+        skills: [
+          { title: 'MS Office Suite', level: 88, bar: 'bar-danna', details: ['Word, PowerPoint, Excel, Publisher', 'Document formatting & layout', 'Professional reports and presentations'] },
+          { title: 'Google Workspace', level: 85, bar: 'bar-danna', details: ['Google Docs, Slides, Sheets', 'Collaborative document editing', 'Cloud-based workflow management'] },
+          { title: 'Technical Documentation', level: 82, bar: 'bar-danna', details: ['Clear project writeups', 'Consistent formatting & structure', 'Audience-appropriate language'] },
+          { title: 'Customer Service', level: 88, bar: 'bar-danna', details: ['Active listening & empathy', 'Issue resolution in BPO setting', 'Professional communication'] },
+          { title: 'Event & Task Organization', level: 80, bar: 'bar-danna', details: ['Activity planning & coordination', 'Reliable and goal-oriented', 'Flexible to changing priorities'] },
+          { title: 'Networking Basics', level: 55, bar: 'bar-danna', details: ['Cisco Networking Academy certified', 'Network concepts & protocols', 'IP addressing fundamentals'] }
+        ],
+        education: [
+          { year: '2024 · Undergraduate', title: 'Bachelor of Science in IT', org: 'Golden West Colleges', desc: 'Alaminos City, Pangasinan.' },
+          { year: '2018 – 2020', title: 'Bachelor of Science in IT', org: 'Pangasinan State University', desc: 'Alaminos City, Pangasinan.' },
+          { year: '2016 – 2018', title: 'Senior High School · General Academic Strand', org: 'Tagudin National High School (TNHS)', desc: 'Tagudin Mabini, Pangasinan.' },
+          { year: '2012 – 2016', title: 'Junior High School', org: 'Riverview High School', desc: 'Poblacion, Mabini Pangasinan.' }
+        ],
+        certificates: [
+          { title: 'Networking Basics', issuer: 'Cisco Networking Academy', date: 'Mar 08, 2026', proof: 'https://www.credly.com/badges/33b3a3f4-7f2d-4bdb-9abe-5179e9de6363/public_url', image: 'images/cert-danna-networking-basics.jpg' }
+        ],
+        summaryCards: [
+          { label: 'Experience', value: '3 Jobs' },
+          { label: 'Strength', value: 'People' },
+          { label: 'Style', value: 'Organized' }
+        ]
+      }
+    ];
+
+    const projects = [
+      {
+        title: 'Smart Oven Toaster (IoT)', category: 'iot',
+        description: 'An IoT-powered smart oven toaster controllable manually or via smartphone. Switch between top, bottom, or both heaters. Built with improved safety: temperature fuse and ceramic fuse for electrical and heat protection.',
+        tags: ['ESP32', 'IoT', 'Smart Home', 'Relay Control', 'Safety Systems'],
+        image: 'images/project-smart-oven.jpg', image2: 'images/project-smart-oven-2.jpg',
+        contributors: [
+          { name: 'Jenard Reyes', photo: 'images/jenard-photo.jpg' },
+          { name: 'Danna Samman Bandola', photo: 'images/danna-photo.jpg' }
+        ]
+      },
+      {
+        title: 'FreeCAD Pendant Design', category: 'design',
+        description: 'A 3D-modeled pendant designed in FreeCAD featuring a dog engraving, circular cutouts, and a hanging hole — built with pads, pockets, and fillets for a clean, print-ready result.',
+        tags: ['FreeCAD', '3D Modeling', 'CAD Design', 'Part Design'],
+        image: 'images/project-freecad-pendant.jpg',
+        contributors: [
+          { name: 'Jenard Reyes', photo: 'images/jenard-photo.jpg' }
+        ]
+      },
+      {
+        title: 'Network Topology Lab', category: 'networking',
+        description: 'A Cisco Packet Tracer lab demonstrating device configuration, IP addressing schemes, and end-to-end connectivity testing across multiple network segments.',
+        tags: ['Cisco Packet Tracer', 'IP Addressing', 'Routing'],
+        image: '',
+        contributors: [
+          { name: 'Jenard Reyes', photo: 'images/jenard-photo.jpg' }
+        ]
+      }
+    ];
+
+    // ═══════════════════════════════════════════
+    //  DOM REFS
+    // ═══════════════════════════════════════════
+    const memberCards  = document.getElementById('memberCards');
+    const memberTabs   = document.getElementById('memberTabs');
+    const memberContent= document.getElementById('memberContent');
+    const projectGrid  = document.getElementById('projectGrid');
+    const projectModal = new bootstrap.Modal(document.getElementById('projectModal'));
+    const certModal    = new bootstrap.Modal(document.getElementById('certModal'));
+
+    let currentMemberIndex = 0;
+
+    // ═══════════════════════════════════════════
+    //  HELPERS
+    // ═══════════════════════════════════════════
+    function skillHtml(skill) {
+      return `
+        <div class="skill-box p-4 mb-3">
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+            <div>
+              <h4 class="h6 fw-bold mb-1" style="font-family:'DM Sans',sans-serif;">${skill.title}</h4>
+              <div class="section-muted" style="font-size:.82rem;">${skill.details.join(' · ')}</div>
+            </div>
+            <span class="skill-tag">${skill.level}%</span>
+          </div>
+          <div class="skill-meter"><span data-width="${skill.level}" class="${skill.bar}"></span></div>
+        </div>
+      `;
+    }
+
+    function certCardHtml(cert, index) {
+      const thumbHtml = cert.image
+        ? `<img src="${cert.image}" alt="${cert.title}" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover;margin-bottom:1rem;display:block;">`
+        : `<div style="background:#f0f0ee;border-radius:10px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;"><i class="bi bi-patch-check" style="font-size:2.4rem;color:#aaa;"></i></div>`;
+      return `
+        <div class="col-md-6 col-xl-4">
+          <button class="w-100 text-start p-0 border-0 bg-transparent cert-open" data-index="${index}">
+            <div class="feature-card p-3 h-100 cert-thumb">
+              ${thumbHtml}
+              <h4 style="font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.25rem;">${cert.title}</h4>
+              <div class="section-muted" style="font-size:.82rem;">${cert.issuer} · ${cert.date}</div>
+              <div class="mt-2 d-flex justify-content-between align-items-center">
+                <span class="tag mb-0" style="font-size:.78rem;">View certificate</span>
+                <i class="bi bi-zoom-in section-muted" style="font-size:.85rem;"></i>
+              </div>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function timelineHtml(items, dotClass) {
+      return `<div class="timeline">${items.map(item => `
+        <div class="timeline-item" style="">
+          <div class="timeline-item" style="">
+            <div class="timeline-item::before" style=""></div>
+            <span style="position:absolute;left:-1.6rem;top:4px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 2px var(--line);display:block;"></span>
+            <div style="font-size:.78rem;color:var(--muted);margin-bottom:.2rem;">${item.year}</div>
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:.15rem;">${item.title}</div>
+            <div style="font-size:.88rem;color:var(--muted);margin-bottom:.25rem;">${item.org}</div>
+            <div style="font-size:.85rem;color:#555;">${item.desc}</div>
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function socialLinks(member) {
+      return `
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="soft-pill" href="mailto:${member.email}"><i class="bi bi-envelope"></i> ${member.email}</a>
+          <a class="soft-pill" href="${member.socials.facebook}" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a>
+          <a class="soft-pill" href="${member.socials.github}" target="_blank" rel="noopener"><i class="bi bi-github"></i> jenardreyes2004-cloud</a>
+          <a class="soft-pill" href="${member.socials.linkedin}" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+        </div>
+      `;
+    }
+
+    function exportCvButton(id) {
+      return `<button class="btn btn-dark export-cv-btn" id="${id}"><i class="bi bi-file-earmark-arrow-down me-1"></i> Export CV</button>`;
+    }
+    function memberFeaturedProjectsHtml(member) {
+      if (!member.featuredProjects || member.featuredProjects.length === 0) return '';
+      const categoryColors = { networking: '#1a3a5c', iot: '#5a2d4a', web: '#2d5a3d', design: '#7a5c2d' };
+      const memberProjects = projects.filter(p => member.featuredProjects.includes(p.title));
+      if (memberProjects.length === 0) return '';
+      return `
+        <div class="mb-4">
+          <div class="section-badge mb-3"><i class="bi bi-folder2-open"></i> Featured Projects</div>
+          <div class="row g-3">
+            ${memberProjects.map(project => {
+              const thumbHtml = project.image
+                ? `<img src="${project.image}" alt="${project.title}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:.75rem;display:block;">`
+                : `<div style="background:#f0f0ee;border-radius:10px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem;"><i class="bi bi-folder2" style="font-size:2rem;color:#ccc;"></i></div>`;
+              return `
+                <div class="col-md-6">
+                  <div class="feature-card p-3 h-100">
+                    ${thumbHtml}
+                    <span style="font-size:.72rem;font-weight:700;color:${categoryColors[project.category]||'#555'};background:${categoryColors[project.category]||'#555'}18;padding:.15rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.08em;">${project.category}</span>
+                    <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;margin:.4rem 0 .3rem;">${project.title}</h4>
+                    <p style="font-size:.84rem;color:var(--muted);margin-bottom:.75rem;">${project.description}</p>
+                    <div class="d-flex flex-wrap gap-1">
+                      ${project.tags.map(t => `<span class="skill-tag">${t}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+
+    // ═══════════════════════════════════════════
+    //  MEMBER OVERVIEW CARDS
+    // ═══════════════════════════════════════════
+    function buildMemberOverview() {
+      const icons = { jenard: 'bi-wifi', marc: 'bi-code-slash', michaela: 'bi-cpu', danna: 'bi-file-earmark-text' };
+      memberCards.innerHTML = groupMembers.map((member, index) => {
+        const hasRealPhoto = member.photo && !member.photo.includes('placeholder');
+        const avatarHtml = hasRealPhoto
+          ? `<img src="${member.photo}" alt="${member.name}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,0.12);">`
+          : `<div style="width:80px;height:80px;border-radius:50%;background:#f0f0ee;border:3px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;"><i class="bi ${icons[member.layout] || 'bi-person'}" style="font-size:1.8rem;color:#555;"></i></div>`;
+        return `
+          <div class="col-md-6 col-xl-3 reveal visible">
+            <div class="feature-card p-4 h-100 text-center">
+              <div class="mb-3 d-flex justify-content-center">${avatarHtml}</div>
+              <h3 style="font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:.25rem;">${member.name}</h3>
+              <p class="section-muted mb-1" style="font-size:.84rem;font-weight:600;">${member.role}</p>
+              <p class="section-muted mb-4" style="font-size:.82rem;">${member.tagline}</p>
+              <button class="btn btn-outline-dark btn-sm open-member" data-index="${index}">Open Profile</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.open-member').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMemberIndex = Number(btn.dataset.index);
+          renderMemberProfile(currentMemberIndex);
+          document.getElementById('member-panel').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    //  MEMBER TABS
+    // ═══════════════════════════════════════════
+    function buildMemberTabs() {
+      memberTabs.innerHTML = groupMembers.map((member, index) => `
+        <li class="nav-item">
+          <button class="nav-link member-tab ${index === currentMemberIndex ? 'active' : ''}" data-index="${index}">${member.name}</button>
+        </li>
+      `).join('');
+
+      memberTabs.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMemberIndex = Number(btn.dataset.index);
+          renderMemberProfile(currentMemberIndex);
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    //  RENDER PROFILES
+    // ═══════════════════════════════════════════
+    function renderMemberProfile(index) {
+      const member = groupMembers[index];
+      buildMemberTabs();
+
+      let template = '';
+
+      // ─ JENARD (Navy/Networking) ─────────────
+      if (member.layout === 'jenard') {
+        template = `
+          <div class="member-hero-jenard mb-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-3 text-center">
+                <img src="${member.photo}" alt="${member.name}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.4);box-shadow:0 12px 32px rgba(0,0,0,0.25);display:block;margin:0 auto 0.6rem;">
+                <div style="font-size:.82rem;color:rgba(255,255,255,.65);font-weight:600;">${member.name}</div>
+              </div>
+              <div class="col-lg-6">
+                <div class="eyebrow mb-2">Networking · Cloud Engineer · Cybersecurity</div>
+                <h3 style="font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;margin-bottom:.5rem;">${member.name}</h3>
+                <p style="color:rgba(255,255,255,.75);margin-bottom:1rem;">${member.tagline}</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tag">Networking 📡</span>
+                  <span class="tag">Cloud Eng. ☁️</span>
+                  <span class="tag">Cybersecurity 🔐</span>
+                  <span class="tag">PHP & SQL 🗄️</span>
+                  <span class="tag">HTML & CSS 🎨</span>
+                </div>
+                <div style="font-size:.84rem;color:rgba(255,255,255,.6);">${member.school} · ${member.year}</div>
+              </div>
+              <div class="col-lg-3">
+                <div class="layout-grid cols-1 gap-2">
+                  ${member.summaryCards.map(card => `
+                    <div class="mini-stat">
+                      <div class="num" style="font-size:1.1rem;">${card.value}</div>
+                      <div class="lbl">${card.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-grid cols-2 mb-4">
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-person-circle"></i> About</div>
+              <p style="font-size:.92rem;color:#444;margin-bottom:0;">${member.intro}</p>
+            </div>
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-mortarboard"></i> Education</div>
+              ${timelineHtml(member.education, 'dot-jenard')}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="section-badge"><i class="bi bi-gear"></i> Skills</div>
+            </div>
+            ${member.skills.map(skillHtml).join('')}
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-patch-check"></i> Certificates</div>
+            <div class="row g-3">${member.certificates.map(certCardHtml).join('')}</div>
+          </div>
+
+          <div class="info-box p-4 mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-person-vcard"></i> Contact</div>
+            <div class="row g-3">
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Email</div><div style="font-size:.92rem;font-weight:600;">${member.email}</div></div>
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Phone</div><div style="font-size:.92rem;font-weight:600;">${member.phone}</div></div>
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Location</div><div style="font-size:.92rem;font-weight:600;">${member.location}</div></div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            ${exportCvButton('exportCvBtn')}
+            <a class="btn btn-outline-dark" href="mailto:${member.email}"><i class="bi bi-envelope me-1"></i> Email</a>
+            ${socialLinks(member)}
+          </div>
+        `;
+      }
+
+      // ─ MARC (Green/Web) ─────────────────────
+      if (member.layout === 'marc') {
+        template = `
+          <div class="member-hero-marc mb-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <div class="eyebrow mb-2">Web · Frontend · Database · Programming</div>
+                <h3 style="font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;margin-bottom:.5rem;">${member.name}</h3>
+                <p style="color:rgba(255,255,255,.75);margin-bottom:1.2rem;">${member.tagline}</p>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tag">HTML & CSS 🎨</span>
+                  <span class="tag">Bootstrap 🧱</span>
+                  <span class="tag">JavaScript ⚡</span>
+                  <span class="tag">Database 🗄️</span>
+                  <span class="tag">C++ 💻</span>
+                </div>
+                <div class="layout-grid cols-3">
+                  ${member.summaryCards.map(card => `
+                    <div class="mini-stat">
+                      <div class="num" style="font-size:1rem;">${card.value}</div>
+                      <div class="lbl">${card.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="text-center mb-3">
+                  <img src="${member.photo}" alt="${member.name}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.35);box-shadow:0 12px 32px rgba(0,0,0,0.25);display:block;margin:0 auto 0.6rem;">
+                  <div style="font-size:.82rem;color:rgba(255,255,255,.65);font-weight:600;">${member.name}</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-sm);padding:1.2rem;color:rgba(255,255,255,.85);">
+                  <div style="font-size:.78rem;margin-bottom:.5rem;color:rgba(255,255,255,.55);">Quick Info</div>
+                  <div style="display:flex;flex-direction:column;gap:.6rem;">
+                    <div style="font-size:.88rem;"><i class="bi bi-mortarboard me-2" style="color:rgba(255,255,255,.5);"></i>${member.school}</div>
+                    <div style="font-size:.88rem;"><i class="bi bi-award me-2" style="color:rgba(255,255,255,.5);"></i>${member.year}</div>
+                    <div style="font-size:.88rem;"><i class="bi bi-geo-alt me-2" style="color:rgba(255,255,255,.5);"></i>${member.location}</div>
+                    <div style="font-size:.88rem;"><i class="bi bi-envelope me-2" style="color:rgba(255,255,255,.5);"></i>${member.email}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-grid cols-2 mb-4">
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-person-circle"></i> About</div>
+              <p style="font-size:.92rem;color:#444;margin-bottom:0;">${member.intro}</p>
+            </div>
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-mortarboard"></i> Education</div>
+              ${timelineHtml(member.education, 'dot-marc')}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-code-slash"></i> Skills & Tools</div>
+            ${member.skills.map(skillHtml).join('')}
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-patch-check"></i> Certificates</div>
+            <div class="row g-3">${member.certificates.map(certCardHtml).join('')}</div>
+          </div>
+
+          <div class="info-box p-4 mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-layout-text-window"></i> What I build</div>
+            <p style="font-size:.92rem;color:#444;margin-bottom:0;">${member.specialty}. Always focused on mobile-first, accessible, and well-structured code.</p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            ${exportCvButton('exportCvBtn')}
+            <a class="btn btn-outline-dark" href="mailto:${member.email}"><i class="bi bi-envelope me-1"></i> Email</a>
+            ${socialLinks(member)}
+          </div>
+        `;
+      }
+
+      // ─ MICHAELA (Purple/IoT) ─────────────────
+      if (member.layout === 'michaela') {
+        template = `
+          <div class="member-hero-michaela mb-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-4">
+                <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-sm);padding:1.5rem;text-align:center;">
+                  <img src="${member.photo}" alt="${member.name}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.2);display:block;margin:0 auto 0.75rem;">
+                  <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;margin-bottom:.25rem;">${member.name}</div>
+                  <div style="font-size:.82rem;color:rgba(255,255,255,.6);">${member.year}</div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="eyebrow mb-2">UI/UX · Web Design · Arts · IT Support</div>
+                <h3 style="font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;margin-bottom:.5rem;">${member.role}</h3>
+                <p style="color:rgba(255,255,255,.75);margin-bottom:1.2rem;">${member.tagline}</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tag">UI/UX Design 🎨</span>
+                  <span class="tag">Web Design 🖥️</span>
+                  <span class="tag">Arts & Creativity ✨</span>
+                  <span class="tag">IT Support 🔧</span>
+                </div>
+                <div class="layout-grid cols-3">
+                  ${member.summaryCards.map(card => `
+                    <div class="mini-stat">
+                      <div class="num" style="font-size:1rem;">${card.value}</div>
+                      <div class="lbl">${card.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-grid cols-2 mb-4">
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-person-circle"></i> About</div>
+              <p style="font-size:.92rem;color:#444;margin-bottom:1rem;">${member.intro}</p>
+              <div style="font-size:.8rem;color:var(--muted);">School</div>
+              <div style="font-size:.9rem;font-weight:600;">${member.school}</div>
+            </div>
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-mortarboard"></i> Education</div>
+              ${timelineHtml(member.education, 'dot-michaela')}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-palette"></i> Skills</div>
+            ${member.skills.map(skillHtml).join('')}
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-patch-check"></i> Certificates</div>
+            <div class="row g-3">${member.certificates.map(certCardHtml).join('')}</div>
+          </div>
+
+          <div class="layout-grid cols-2 mb-4">
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-stars"></i> Design approach</div>
+              <p style="font-size:.9rem;color:#444;margin-bottom:0;">Design-first thinking — understanding the user before touching the tools. Combines creativity with a strong sense of visual hierarchy, spacing, and interface clarity.</p>
+            </div>
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-person-vcard"></i> Contact</div>
+              <div style="display:flex;flex-direction:column;gap:.5rem;">
+                <div style="font-size:.88rem;"><i class="bi bi-envelope me-2 section-muted"></i>${member.email}</div>
+                <div style="font-size:.88rem;"><i class="bi bi-telephone me-2 section-muted"></i>${member.phone}</div>
+                <div style="font-size:.88rem;"><i class="bi bi-geo-alt me-2 section-muted"></i>${member.location}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            ${exportCvButton('exportCvBtn')}
+            <a class="btn btn-outline-dark" href="mailto:${member.email}"><i class="bi bi-envelope me-1"></i> Email</a>
+            ${socialLinks(member)}
+          </div>
+        `;
+      }
+
+      // ─ DANNA (Warm/Docs) ────────────────────
+      if (member.layout === 'danna') {
+        template = `
+          <div class="member-hero-danna mb-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <div class="eyebrow mb-2">Documentation · Customer Service · MS Office</div>
+                <h3 style="font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;margin-bottom:.5rem;">${member.name}</h3>
+                <p style="color:rgba(255,255,255,.75);margin-bottom:1.2rem;">${member.tagline}</p>
+                <div class="layout-grid cols-3 mb-3">
+                  ${member.summaryCards.map(card => `
+                    <div class="mini-stat">
+                      <div class="num" style="font-size:1rem;">${card.value}</div>
+                      <div class="lbl">${card.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tag">MS Office 📄</span>
+                  <span class="tag">Google Workspace 🌐</span>
+                  <span class="tag">Customer Service 🤝</span>
+                  <span class="tag">Documentation ✍️</span>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="text-center mb-3">
+                  <img src="${member.photo}" alt="${member.name}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.35);box-shadow:0 12px 32px rgba(0,0,0,0.25);display:block;margin:0 auto 0.6rem;">
+                  <div style="font-size:.82rem;color:rgba(255,255,255,.65);font-weight:600;">${member.name}</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-sm);padding:1.2rem;color:rgba(255,255,255,.85);">
+                  <div style="font-size:.78rem;margin-bottom:.75rem;color:rgba(255,255,255,.55);">What I do for the team</div>
+                  <div style="display:flex;flex-direction:column;gap:.8rem;">
+                    <div style="display:flex;align-items:start;gap:.75rem;">
+                      <i class="bi bi-check2-circle" style="color:rgba(255,255,255,.6);margin-top:2px;"></i>
+                      <span style="font-size:.88rem;">Write and organize all project documentation</span>
+                    </div>
+                    <div style="display:flex;align-items:start;gap:.75rem;">
+                      <i class="bi bi-check2-circle" style="color:rgba(255,255,255,.6);margin-top:2px;"></i>
+                      <span style="font-size:.88rem;">Design and structure presentation decks</span>
+                    </div>
+                    <div style="display:flex;align-items:start;gap:.75rem;">
+                      <i class="bi bi-check2-circle" style="color:rgba(255,255,255,.6);margin-top:2px;"></i>
+                      <span style="font-size:.88rem;">Research, verify, and summarize information</span>
+                    </div>
+                    <div style="display:flex;align-items:start;gap:.75rem;">
+                      <i class="bi bi-check2-circle" style="color:rgba(255,255,255,.6);margin-top:2px;"></i>
+                      <span style="font-size:.88rem;">Keep the portfolio content clear and polished</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-grid cols-2 mb-4">
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-person-circle"></i> About</div>
+              <p style="font-size:.92rem;color:#444;margin-bottom:1rem;">${member.intro}</p>
+              <div style="font-size:.8rem;color:var(--muted);">School · Year</div>
+              <div style="font-size:.9rem;font-weight:600;">${member.school} · ${member.year}</div>
+            </div>
+            <div class="info-box p-4">
+              <div class="section-badge mb-3"><i class="bi bi-mortarboard"></i> Education</div>
+              ${timelineHtml(member.education, 'dot-danna')}
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-briefcase"></i> Work Experience</div>
+            ${(member.experience || []).map(e => `
+              <div class="skill-box p-4 mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <div style="font-weight:700;font-size:.95rem;">${e.position}</div>
+                    <div style="font-size:.85rem;color:var(--muted);">${e.company}</div>
+                  </div>
+                  <span class="skill-tag" style="white-space:nowrap;">${e.duration}</span>
+                </div>
+                <ul style="margin:0;padding-left:1.2rem;">
+                  ${e.tasks.map(t => `<li style="font-size:.86rem;color:#555;margin-bottom:.2rem;">${t}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-pencil-square"></i> Skills</div>
+            ${member.skills.map(skillHtml).join('')}
+          </div>
+
+          <div class="mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-patch-check"></i> Certificates</div>
+            <div class="row g-3">${member.certificates.map(certCardHtml).join('')}</div>
+          </div>
+
+          <div class="info-box p-4 mb-4">
+            <div class="section-badge mb-3"><i class="bi bi-person-vcard"></i> Contact</div>
+            <div class="row g-3">
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Email</div><div style="font-size:.92rem;font-weight:600;">${member.email}</div></div>
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Phone</div><div style="font-size:.92rem;font-weight:600;">${member.phone}</div></div>
+              <div class="col-md-4"><div style="font-size:.8rem;color:var(--muted);">Location</div><div style="font-size:.92rem;font-weight:600;">${member.location}</div></div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            ${exportCvButton('exportCvBtn')}
+            <a class="btn btn-outline-dark" href="mailto:${member.email}"><i class="bi bi-envelope me-1"></i> Email</a>
+            ${socialLinks(member)}
+          </div>
+        `;
+      }
+
+      memberContent.innerHTML = template;
+
+      // Setup after render
+      const exportBtn = document.getElementById('exportCvBtn');
+      if (exportBtn) exportBtn.addEventListener('click', () => exportCv(member));
+
+      // Member project modal events
+      memberContent.querySelectorAll('.member-proj-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.mpi);
+          const p = member.featuredProjects[idx];
+          document.getElementById('modalTitle').textContent = p.title;
+          document.getElementById('modalDescription').textContent = p.description;
+          document.getElementById('modalTags').innerHTML = p.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+          const modalThumb = document.querySelector('#projectModal .thumb-placeholder');
+          if (p.image) {
+            modalThumb.innerHTML = `<img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:10px;object-fit:cover;max-height:340px;display:block;">` +
+              (p.image2 ? `<img src="${p.image2}" alt="${p.title} 2" style="width:100%;border-radius:10px;object-fit:cover;max-height:340px;display:block;margin-top:.75rem;">` : '');
+            modalThumb.style.background = 'none';
+          } else {
+            modalThumb.innerHTML = '';
+            modalThumb.style.background = '';
+          }
+          projectModal.show();
+        });
+      });
+
+      setupSkillBars();
+      setupCertEvents(member);
+      buildMemberTabs();
+    }
+
+    // ═══════════════════════════════════════════
+    //  SKILL BAR ANIMATION
+    // ═══════════════════════════════════════════
+    function setupSkillBars() {
+      memberContent.querySelectorAll('.skill-meter > span').forEach(bar => {
+        requestAnimationFrame(() => setTimeout(() => {
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        }, 80));
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    //  CERT MODAL
+    // ═══════════════════════════════════════════
+    function setupCertEvents(member) {
+      memberContent.querySelectorAll('.cert-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cert = member.certificates[Number(btn.dataset.index)];
+          document.getElementById('certModalTitle').textContent = cert.title;
+          document.getElementById('certModalMeta').textContent = `${cert.issuer} · ${cert.date}`;
+          document.getElementById('certModalProof').href = cert.proof || '#';
+          document.getElementById('certModalDownload').href = cert.image || cert.proof || '#';
+
+          const thumb = document.getElementById('certModalThumb');
+          if (cert.image) {
+            thumb.innerHTML = `<img src="${cert.image}" alt="${cert.title}" style="width:100%;border-radius:12px;object-fit:contain;max-height:500px;display:block;">`;
+            thumb.style.background = 'none';
+          } else {
+            thumb.innerHTML = `<i class="bi bi-patch-check" style="font-size:3rem;color:#ccc;"></i>`;
+            thumb.style.background = '';
+          }
+          certModal.show();
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    //  CV EXPORT
+    // ═══════════════════════════════════════════
+    function exportCv(member) {
+      const printArea = document.getElementById('printArea');
+      const expHtml = (member.experience || []).map(e => `
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <div>
+              <span style="font-weight:700;font-size:13px;">${e.position}</span>
+              <span style="color:#555;font-size:13px;"> · ${e.company}</span>
+            </div>
+            <span style="font-size:11px;color:#888;">${e.duration}</span>
+          </div>
+          <ul style="margin:4px 0 0 0;padding-left:16px;">
+            ${e.tasks.map(t => `<li style="font-size:12px;color:#555;margin-bottom:2px;">${t}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const skillRows = member.skills.map(s => `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+            <span style="font-size:12px;font-weight:600;">${s.title}</span>
+            <span style="font-size:11px;color:#888;">${s.level}%</span>
+          </div>
+          <div style="height:6px;background:#eee;border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${s.level}%;background:linear-gradient(90deg,#1a3a5c,#2d6ba0);border-radius:999px;"></div>
+          </div>
+          <div style="font-size:10px;color:#888;margin-top:2px;">${s.details.join(' · ')}</div>
+        </div>
+      `).join('');
+
+      const certRows = member.certificates.map(c => `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#1a3a5c;flex-shrink:0;"></div>
+          <div>
+            <span style="font-size:12px;font-weight:600;">${c.title}</span>
+            <span style="font-size:11px;color:#888;"> — ${c.issuer} · ${c.date}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Only include projects where this member is a contributor
+      const memberProjects = projects.filter(p =>
+        (p.contributors || []).some(c => c.name === member.name)
+      );
+      const projRows = memberProjects.map(p => `
+        <div style="margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:700;">${p.title}</span>
+          <div style="font-size:11px;color:#555;margin:1px 0;">${p.description}</div>
+          <div style="font-size:10px;color:#888;">${p.tags.join(' · ')}</div>
+        </div>
+      `).join('') || '<div style="font-size:12px;color:#888;">No featured projects yet.</div>';
+
+      const githubLine = member.socials.github && member.socials.github !== '#' && member.socials.github.includes('github.com')
+        ? `<div>💻 <a href="${member.socials.github}" style="color:#1a3a5c;">${member.socials.github.replace('https://', '')}</a></div>` : '';
+
+      printArea.innerHTML = `
+
+          <!-- HEADER -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:3px solid #1a3a5c;margin-bottom:20px;gap:16px;">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <img src="${member.photo}" alt="${member.name}"
+                style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #dde4ee;flex-shrink:0;"
+                onerror="this.style.display='none'">
+              <div>
+                <h1 style="margin:0 0 4px;font-size:26px;letter-spacing:-0.5px;color:#0d1f33;">${member.name}</h1>
+                <p style="margin:0 0 5px;font-size:13px;color:#1a3a5c;font-weight:600;">${member.role}</p>
+                <p style="margin:0;font-size:11px;color:#555;font-style:italic;max-width:360px;">${member.tagline}</p>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:12px;color:#555;line-height:1.9;flex-shrink:0;">
+              <div>📧 ${member.email}</div>
+              <div>📱 ${member.phone}</div>
+              <div>📍 ${member.location}</div>
+              ${githubLine ? `<div>💻 <a href="${member.socials.github}" style="color:#1a3a5c;">${member.socials.github.replace('https://', '')}</a></div>` : ''}
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+            <!-- LEFT COLUMN -->
+            <div>
+
+              <!-- OBJECTIVE -->
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Career Objective</h2>
+                <p style="font-size:12px;color:#444;line-height:1.65;margin:0;">${member.summary} Starting with networking fundamentals, progressing toward cloud engineering, and studying cybersecurity on the side.</p>
+              </div>
+
+              <!-- EXPERIENCE -->
+              ${expHtml ? `
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Work Experience / OJT</h2>
+                ${expHtml}
+              </div>` : ''}
+
+              <!-- EDUCATION -->
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Education</h2>
+                <div style="margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="font-weight:700;font-size:13px;">Bachelor of Science in IT</span>
+                    <span style="font-size:11px;color:#888;">2022 – Present</span>
+                  </div>
+                  <div style="font-size:12px;color:#555;">${member.school}</div>
+                  <div style="font-size:11px;color:#888;">Networking · Cloud · Full-Stack Web</div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="font-weight:700;font-size:13px;">Senior High School</span>
+                    <span style="font-size:11px;color:#888;">Graduated 2022</span>
+                  </div>
+                  <div style="font-size:12px;color:#555;">ABM Strand</div>
+                  <div style="font-size:11px;color:#1a3a5c;font-weight:600;">🏅 Graduated with High Honor</div>
+                </div>
+              </div>
+
+              <!-- CERTIFICATIONS -->
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Certifications</h2>
+                ${certRows}
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+
+              <!-- SKILLS -->
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 10px;">Technical Skills</h2>
+                ${skillRows}
+              </div>
+
+              <!-- PROJECTS -->
+              <div style="margin-bottom:18px;">
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Projects</h2>
+                ${projRows}
+              </div>
+
+              <!-- CAREER PATH — only for Jenard -->
+              ${member.layout === 'jenard' ? `
+              <div>
+                <h2 style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1a3a5c;border-bottom:1px solid #dde4ee;padding-bottom:4px;margin:0 0 8px;">Career Roadmap</h2>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:10px;height:10px;border-radius:50%;background:#1a3a5c;flex-shrink:0;"></div>
+                    <span style="font-size:12px;"><strong>Now:</strong> Networking — building core infrastructure skills</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:10px;height:10px;border-radius:50%;background:#2d6ba0;flex-shrink:0;"></div>
+                    <span style="font-size:12px;"><strong>Next:</strong> Cloud Engineering — AWS / Azure / GCP</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:10px;height:10px;border-radius:50%;background:#5b8fc9;flex-shrink:0;"></div>
+                    <span style="font-size:12px;"><strong>Side path:</strong> Cybersecurity — parallel self-study</span>
+                  </div>
+                </div>
+              </div>` : ''}
+
+            </div>
+          </div>
+
+          <!-- FOOTER -->
+          <div style="margin-top:24px;padding-top:12px;border-top:1px solid #dde4ee;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:10px;color:#aaa;">Systems Plus Computer College · BSIT Batch 2022 · Group 3</span>
+            <span style="font-size:10px;color:#aaa;">Generated from Group Portfolio</span>
+          </div>
+
+        </div>
+      `;
+      printArea.style.display = 'block';
+      window.print();
+      setTimeout(() => { printArea.style.display = 'none'; }, 1500);
+    }
+
+    // ═══════════════════════════════════════════
+    //  PROJECTS
+    // ═══════════════════════════════════════════
+    function renderProjects(filter = 'all') {
+      projectGrid.innerHTML = '';
+      const categoryColors = { networking: '#1a3a5c', iot: '#5a2d4a', web: '#2d5a3d', design: '#7a5c2d' };
+      const categoryIcons  = { networking: 'diagram-2', iot: 'cpu', web: 'code-slash', design: 'pentagon' };
+
+      projects
+        .filter(p => filter === 'all' || p.category === filter)
+        .forEach(project => {
+          const col = document.createElement('div');
+          col.className = 'col-md-6 col-xl-4 reveal visible';
+
+          const thumbHtml = project.image
+            ? `<img src="${project.image}" alt="${project.title}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:1rem;display:block;">`
+            : `<div class="thumb-placeholder project-thumb mb-3" style="display:flex;align-items:center;justify-content:center;"><i class="bi bi-${categoryIcons[project.category]||'folder'}" style="font-size:2.2rem;color:#bbb;"></i></div>`;
+
+          // Contributor faces
+          const contributorHtml = (project.contributors || []).map((c, i) => `
+            <div style="display:flex;align-items:center;gap:.5rem;${i > 0 ? 'margin-top:.35rem;' : ''}">
+              <img src="${c.photo}" alt="${c.name}"
+                style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.12);flex-shrink:0;"
+                onerror="this.style.display='none'">
+              <span style="font-size:.78rem;font-weight:600;color:#444;">${c.name}</span>
+            </div>
+          `).join('');
+
+          col.innerHTML = `
+            <div class="feature-card p-3 h-100" style="display:flex;flex-direction:column;">
+              ${thumbHtml}
+              <div style="margin-bottom:.5rem;">
+                <span style="font-size:.72rem;font-weight:700;color:${categoryColors[project.category]||'#555'};background:${categoryColors[project.category]||'#555'}18;padding:.18rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.08em;">${project.category}</span>
+              </div>
+              <h3 style="font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:.35rem;">${project.title}</h3>
+              <p class="section-muted" style="font-size:.86rem;margin-bottom:.75rem;flex:1;">${project.description}</p>
+
+              ${contributorHtml ? `
+              <div style="border-top:1px solid var(--line);padding-top:.65rem;margin-top:auto;margin-bottom:.75rem;">
+                <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem;">Made by</div>
+                ${contributorHtml}
+              </div>` : ''}
+
+              <button class="btn btn-sm btn-outline-dark project-open"
+                data-title="${project.title}"
+                data-description="${project.description}"
+                data-tags='${JSON.stringify(project.tags)}'
+                data-image="${project.image||''}"
+                data-image2="${project.image2||''}">View details</button>
+            </div>
+          `;
+          projectGrid.appendChild(col);
+        });
+
+      projectGrid.querySelectorAll('.project-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('modalTitle').textContent = btn.dataset.title;
+          document.getElementById('modalDescription').textContent = btn.dataset.description;
+          const tags = JSON.parse(btn.dataset.tags);
+          document.getElementById('modalTags').innerHTML = tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+          const modalThumb = document.querySelector('#projectModal .thumb-placeholder');
+          if (btn.dataset.image) {
+            modalThumb.innerHTML = `<img src="${btn.dataset.image}" alt="${btn.dataset.title}" style="width:100%;border-radius:10px;object-fit:cover;max-height:340px;display:block;">`;
+            modalThumb.style.background = 'none';
+            if (btn.dataset.image2) {
+              modalThumb.innerHTML += `<img src="${btn.dataset.image2}" alt="${btn.dataset.title} 2" style="width:100%;border-radius:10px;object-fit:cover;max-height:340px;display:block;margin-top:.75rem;">`;
+            }
+          } else {
+            modalThumb.innerHTML = '';
+            modalThumb.style.background = '';
+          }
+          projectModal.show();
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    //  EVENT LISTENERS
+    // ═══════════════════════════════════════════
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'btn-dark');
+          b.classList.add('btn-outline-dark');
+        });
+        btn.classList.add('active', 'btn-dark');
+        btn.classList.remove('btn-outline-dark');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('backToGroupBtn').addEventListener('click', () => {
+      document.getElementById('members').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('[type=submit]');
+      btn.textContent = '✓ Message sent!';
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.disabled = false; e.target.reset(); }, 3000);
+    });
+
+    // Active nav link
+    const sections = [...document.querySelectorAll('section[id]')];
+    const navLinks  = [...document.querySelectorAll('.nav-link[href^="#"]')];
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ═══════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════
+    document.getElementById('year').textContent = new Date().getFullYear();
+    buildMemberOverview();
+    renderMemberProfile(0);
+    renderProjects();
+
+  </script>
+</body>
+</html>
